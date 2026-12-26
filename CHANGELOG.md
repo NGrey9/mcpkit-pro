@@ -5,6 +5,30 @@ All notable changes to **MCPKit Pro** (commercial starter kit releases and publi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-26
+
+### Added — Enterprise OAuth 2.1, Read-Only SQL Analytics, IDE CLI & Live Benchmarks (`mcpkit-pro-v1.1.0.zip`)
+- **OAuth 2.1 Protected Resource Metadata (`RFC 9728`) & Native JWT Verification (`src/security/oauth21.ts` — 0 external runtime deps, pure `node:crypto`):**
+  - Added MCP `2025-11-25` discovery endpoints `GET /.well-known/oauth-protected-resource` (and path-scoped `/.well-known/oauth-protected-resource/mcp`) on `StreamableHttpTransport`.
+  - Automatic `WWW-Authenticate: Bearer resource_metadata="..."` response header on `401 Unauthorized` and `error="insufficient_scope"` on `403 Forbidden`, with CRLF/header-injection sanitization.
+  - Pure `node:crypto` `OAuth21JwtVerifier` supporting `HS256` (`timingSafeEqual`) and `RS256` (`crypto.verify` over local/static JWKS maps), enforcing `iss`, `aud`, `exp`, `nbf`, `scope`/`scp`, rejecting `alg: "none"` and symmetric/asymmetric key-confusion attacks (`6/6` adversarial vectors blocked), plus `CompositeAuthenticator` for dual OAuth 2.1 + API-key auth.
+- **Production Reference Server #2 — Enterprise Read-Only SQLite Analytics (`examples/sql-analytics-mcp/`):**
+  - Built on native `node:sqlite` locked with `PRAGMA query_only = ON` and `PRAGMA trusted_schema = OFF`.
+  - Strict parameterized `SELECT` allowlist parser blocking `10/10` write/DDL/PRAGMA/injection vectors (`INSERT`, `UPDATE`, `DELETE`, `DROP`, `ATTACH`, `ALTER`, `PRAGMA`, stacked `;`, `sqlite_master`, and comma-join unlisted tables), with bounded `maxRows` truncation, `timeoutMs` execution cutoff, integer-cent revenue aggregation (`aggregate_revenue`), and automatic 3-layer PII redaction (email, Luhn CC, MOD-97 IBAN, API key, SSN).
+- **Zero-Secret IDE Client Config Generator (`src/cli/init-client-config.ts` / `mcpkit-init-client`):**
+  - 1-command CLI emitting ready-to-paste configs for **Claude Desktop**, **Cursor (`.cursor/mcp.json`)**, **VS Code (`.vscode/mcp.json`)**, and **Windsurf** (`stdio` and Streamable HTTP) using `${env:...}` placeholders with zero hardcoded secrets.
+- **Live Security + Streamable HTTP Latency Benchmark (`scripts/bench-security.mjs` / `npm run bench:security`):**
+  - Measures live end-to-end Streamable HTTP latency & throughput over the full security pipeline (`RS256` JWT + RBAC + Read-Only SQLite + 3-Layer Redactor + WAL SHA-256 Audit): **`p50 0.79 ms` · `p95 1.46 ms` · `p99 1.94 ms`**, **`1,161.6 req/s` sequential**, **`1,167.7 req/s` concurrent** (`c=8`), with `540` post-burst WAL audit entries verified intact.
+  - Verifies the full adversarial matrix on every run (`15/15` SSRF + `6/6` OAuth 2.1 JWT + `10/10` SQL injection/write blocks + 3-layer Redactor + SQLite WAL tamper detection).
+- **Verified Customer Archive Checksum (`v1.1.0`):**
+  - `mcpkit-pro-v1.1.0.zip` — `125,267 bytes` (`44` deterministic POSIX entries, `19/19 PASS` automated tests, `0` external runtime dependencies)
+  - SHA-256: `529b09d8f53581258a9527b73be5ac017b0bba17b5068d7b99622644e95f5e6b`
+
+### Changed — Public Commercial Documentation Site (`NGrey9/mcpkit-pro`)
+- Updated `docs/index.html`, `docs/refund.html`, `README.md`, `SECURITY.md`, `LICENSE`, and `tests/verify-site.test.mjs` with `v1.1.0` architecture modules, measured latency/throughput benchmarks, expanded adversarial defense matrix, and verified `v1.1.0` SHA-256 manifest.
+
+---
+
 ## [1.0.0] - 2026-12-26
 
 ### Added — Commercial Starter Kit (`mcpkit-pro-v1.0.0.zip`)

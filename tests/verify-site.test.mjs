@@ -12,7 +12,7 @@ const DOCS_DIR = path.join(ROOT, 'docs');
 const HTML_FILES = ['index.html', 'privacy.html', 'terms.html', 'refund.html'];
 const ALL_DOCS_FILES = [...HTML_FILES, 'styles.css', 'favicon.svg'];
 const EXPECTED_RELEASE_SHA256 =
-  '99c042f30a23885a216667659114dd8490ecbf28ce8d55c941b3598ec3ab27c8';
+  '529b09d8f53581258a9527b73be5ac017b0bba17b5068d7b99622644e95f5e6b';
 
 const VOID_TAGS = new Set([
   'area',
@@ -396,8 +396,11 @@ test('Release SHA-256 checksum, security benchmarks, licensing tiers, AI disclos
       text.includes(EXPECTED_RELEASE_SHA256),
       `${label}: missing published release SHA-256 ${EXPECTED_RELEASE_SHA256}`,
     );
-    assert.ok(text.includes('85,675'), `${label}: missing verified release archive byte size 85,675`);
+    assert.ok(text.includes('125,267'), `${label}: missing verified release archive byte size 125,267`);
     assert.ok(text.includes('15/15') || text.includes('15 / 15'), `${label}: missing 15/15 SSRF benchmark`);
+    assert.ok(text.includes('RFC 9728'), `${label}: missing OAuth 2.1 RFC 9728 documentation`);
+    assert.ok(text.includes('query_only'), `${label}: missing SQLite read-only analytics guard documentation`);
+    assert.ok(text.includes('0.79 ms'), `${label}: missing measured HTTP p50 latency benchmark`);
     assert.ok(text.includes('SARIF 2.1.0'), `${label}: missing SARIF 2.1.0 benchmark`);
     assert.ok(text.includes('WAL'), `${label}: missing SQLite WAL audit ledger benchmark`);
   }

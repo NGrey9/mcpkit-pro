@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MCPKit Pro v1.0.0 — Production-Hardened MCP Server Starter Kit</title>
+    <title>MCPKit Pro v1.1.0 — Production-Hardened MCP Server Starter Kit</title>
     <meta
       name="description"
-      content="Ship commercial Model Context Protocol (2025-11-25) servers on Node.js 24 TypeScript with 0 runtime dependencies, dual stdio + Streamable HTTP/SSE, RBAC, 3-layer PII/secret redaction, 15/15 SSRF guard, SQLite WAL SHA-256 audit ledger, and SARIF 2.1.0 schema diff."
+      content="Ship commercial Model Context Protocol (2025-11-25) servers on Node.js 24 TypeScript with 0 runtime dependencies, dual stdio + Streamable HTTP/SSE, OAuth 2.1 RFC 9728 HS256/RS256 JWT, RBAC, 3-layer PII/secret redaction, 15/15 SSRF guard, read-only SQLite analytics server, SQLite WAL SHA-256 audit ledger, 4-IDE config generator, and SARIF 2.1.0 schema diff."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
@@ -17,7 +17,7 @@
         <a class="brand" href="./index.html">
           <img class="brand-mark" src="./favicon.svg" alt="MCPKit Pro emblem" width="30" height="30" />
           <span>MCPKit Pro</span>
-          <span class="brand-tag">v1.0.0</span>
+          <span class="brand-tag">v1.1.0</span>
         </a>
         <nav class="nav-links" aria-label="Primary navigation">
           <a href="#architecture">Architecture</a>
@@ -34,44 +34,44 @@
       <section class="hero">
         <div class="container hero-grid">
           <div>
-            <div class="eyebrow">Node.js 24 TypeScript · MCP 2025-11-25 · 0 Runtime Dependencies</div>
+            <div class="eyebrow">Node.js 24 TypeScript · MCP 2025-11-25 · OAuth 2.1 RFC 9728 · 0 Runtime Deps</div>
             <h1>Ship Production-Hardened MCP Servers in Hours, Not 5 Weeks.</h1>
             <p class="hero-lead">
               A complete commercial starter kit built for CTOs, SaaS teams, and AI agencies.
-              Skip reinventing dual transports, tenant RBAC, 3-layer secret redaction, 15/15 SSRF
-              defenses, tamper-evident SQLite WAL auditing, and SARIF 2.1.0 CI schema gates.
+              Includes OAuth 2.1 RFC 9728 &amp; HS256/RS256 JWT verification, a read-only SQLite
+              analytics MCP server, 4-IDE zero-secret config generation, 3-layer PII redaction,
+              15/15 SSRF defenses, SQLite WAL auditing, and SARIF 2.1.0 CI schema gates.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#pricing">View Licensing — $79 / $199</a>
-              <a class="btn btn-secondary" href="#security">Inspect Security Matrix</a>
+              <a class="btn btn-secondary" href="#security">Inspect Security &amp; Latency Matrix</a>
             </div>
             <ul class="spec-pills" aria-label="Technical specifications">
               <li>dependencies: {}</li>
-              <li>15/15 SSRF Blocked</li>
-              <li>3-Layer Zero-Leak Redactor</li>
+              <li>OAuth 2.1 RFC 9728</li>
+              <li>15/15 SSRF · 10/10 SQL Blocked</li>
+              <li>p50 0.79 ms · 1,167 req/s</li>
               <li>node:sqlite WAL Hash Chain</li>
-              <li>SARIF 2.1.0 CI Diff</li>
             </ul>
           </div>
 
           <div class="terminal-card" aria-label="60-second quickstart preview">
             <div class="terminal-bar">
               <span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span>mcpkit-pro-v1.0.0 — 60s quickstart</span>
+              <span>mcpkit-pro-v1.1.0 — 60s quickstart</span>
             </div>
-            <pre class="code-block"><code><span class="code-comment"># 1. Verify types + unit, adversarial &amp; E2E tests</span>
-$ npm install &amp;&amp; npm run typecheck &amp;&amp; npm test
-<span class="code-ok">✔ 12/12 tests passing (stdio + HTTP/SSE E2E)</span>
+            <pre class="code-block"><code><span class="code-comment"># 1. Verify types, 19/19 tests &amp; live security benchmark</span>
+$ npm ci &amp;&amp; npm run typecheck &amp;&amp; npm test &amp;&amp; npm run bench:security
+<span class="code-ok">✔ 19/19 tests PASS · 15/15 SSRF · 6/6 OAuth2.1 · 10/10 SQL</span>
+<span class="code-ok">✔ HTTP p50 0.79 ms · p95 1.46 ms · p99 1.94 ms · 1,167.7 req/s</span>
 
-<span class="code-comment"># 2. Run Acme CRM server (Streamable HTTP + SSE)</span>
-$ npm run example:http
-<span class="code-accent">[acme-crm-mcp] Listening on http://127.0.0.1:8787/mcp</span>
+<span class="code-comment"># 2. Generate zero-secret IDE configs (Claude/Cursor/VS Code/Windsurf)</span>
+$ npm run init:client -- --server sql-analytics --transport http --auth oauth21
+<span class="code-accent">Wrote claude_desktop_config.json · .cursor/mcp.json · .vscode/mcp.json</span>
 
-<span class="code-comment"># 3. CI breaking-change gate (SARIF 2.1.0)</span>
-$ node build/src/cli/schema-diff.js \
-    --baseline examples/acme-crm-mcp/baseline-tools.json \
-    --candidate candidate-tools.json --format sarif
-<span class="code-ok">Exit 0 · 0 breaking changes · SARIF 2.1.0 ready</span></code></pre>
+<span class="code-comment"># 3. Start Read-Only SQLite Analytics MCP + RFC 9728 metadata</span>
+$ npm run example:sql:http
+<span class="code-accent">[sql-analytics-mcp] /.well-known/oauth-protected-resource ready</span></code></pre>
           </div>
         </div>
       </section>
@@ -79,12 +79,12 @@ $ node build/src/cli/schema-diff.js \
       <section id="architecture" class="section">
         <div class="container">
           <div class="section-header">
-            <p class="section-label">Architecture Blueprint · 6 Production Bottlenecks Solved</p>
-            <h2>Every Hard Security &amp; Reliability Primitive, Pre-Wired</h2>
+            <p class="section-label">Architecture Blueprint · 9 Enterprise Capabilities Pre-Wired</p>
+            <h2>Every Hard Security, Auth &amp; Reliability Primitive, Ready Out of the Box</h2>
             <p>
-              Prototype MCP scripts fail enterprise security reviews. MCPKit Pro ships six strictly
-              typed TypeScript modules built exclusively on Node.js 24 standard library primitives with
-              zero third-party runtime supply-chain risk.
+              Prototype MCP scripts fail enterprise security reviews. MCPKit Pro <code>v1.1.0</code> ships
+              strictly typed TypeScript modules built exclusively on Node.js 24 standard library primitives
+              with zero third-party runtime supply-chain risk.
             </p>
           </div>
 
@@ -101,29 +101,41 @@ $ node build/src/cli/schema-diff.js \
             </article>
 
             <article class="card">
-              <span class="card-num">02 / AUTH &amp; QUOTAS</span>
+              <span class="card-num">02 / OAUTH 2.1 · NEW IN v1.1.0</span>
+              <h3>RFC 9728 Metadata &amp; HS256/RS256 JWT</h3>
+              <p>
+                Serves <code>/.well-known/oauth-protected-resource</code> and <code>WWW-Authenticate: Bearer resource_metadata="..."</code>
+                on <code>401</code>. Pure <code>node:crypto</code> verification over local JWKS maps enforces
+                <code>iss</code>, <code>aud</code>, <code>exp</code>, <code>nbf</code>, <code>scope</code>, blocking
+                <code>alg: "none"</code> and key confusion.
+              </p>
+              <span class="card-file">src/security/oauth21.ts</span>
+            </article>
+
+            <article class="card">
+              <span class="card-num">03 / AUTH &amp; QUOTAS</span>
               <h3>Scoped Multi-Tenant RBAC &amp; Token Bucket</h3>
               <p>
                 Constant-time <code>crypto.timingSafeEqual</code> against SHA-256 API key digests
-                (Bearer &amp; <code>X-API-Key</code>), key revocation/expiry, wildcard tool scopes
-                (<code>crm:read</code>, <code>crm:*</code>), and bounded-memory token-bucket rate limiting with <code>429 Retry-After</code>.
+                (Bearer &amp; <code>X-API-Key</code>), <code>CompositeAuthenticator</code> dual auth, wildcard scopes
+                (<code>crm:*</code>, <code>sql:query</code>), and bounded-memory token-bucket quotas with <code>429 Retry-After</code>.
               </p>
               <span class="card-file">src/security/auth-ratelimit.ts</span>
             </article>
 
             <article class="card">
-              <span class="card-num">03 / DATA LOSS PREVENTION</span>
+              <span class="card-num">04 / DATA LOSS PREVENTION</span>
               <h3>3-Layer Zero-Leak Output Redactor</h3>
               <p>
                 Recursively scrubs sensitive keys, nested URL-encoded query/fragment secrets, JWTs,
                 Bearer/Basic auth, PEM private keys, DB URLs, API tokens, Luhn-verified credit cards,
-                MOD-97 verified IBANs, SSNs, and circular object references before any tool output reaches the LLM.
+                MOD-97 verified IBANs, SSNs, emails, and circular object references before any output reaches the LLM.
               </p>
               <span class="card-file">src/security/redactor.ts</span>
             </article>
 
             <article class="card">
-              <span class="card-num">04 / EGRESS DEFENSE</span>
+              <span class="card-num">05 / EGRESS DEFENSE</span>
               <h3>Hardened Outbound SSRF Guard</h3>
               <p>
                 Blocks <code>127.0.0.0/8</code>, <code>10/8</code>, <code>172.16/12</code>,
@@ -136,7 +148,17 @@ $ node build/src/cli/schema-diff.js \
             </article>
 
             <article class="card">
-              <span class="card-num">05 / AUDIT &amp; RELIABILITY</span>
+              <span class="card-num">06 / SQL ANALYTICS · NEW IN v1.1.0</span>
+              <h3>Read-Only SQLite Analytics Reference Server</h3>
+              <p>
+                Locks SQLite with <code>PRAGMA query_only = ON</code>, blocks <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code>/<code>DROP</code>/<code>ATTACH</code>/<code>ALTER</code>/<code>PRAGMA</code>,
+                stacked SQL, and comma-join escapes via parameterized allowlisted <code>SELECT</code>, enforces row/timeout caps, and scrubs PII columns automatically.
+              </p>
+              <span class="card-file">examples/sql-analytics-mcp/server.ts</span>
+            </article>
+
+            <article class="card">
+              <span class="card-num">07 / AUDIT &amp; RELIABILITY</span>
               <h3>Idempotency &amp; SQLite WAL Hash Chain</h3>
               <p>
                 Built directly on Node 24's native <code>node:sqlite</code> in WAL mode (<code>synchronous=FULL</code>).
@@ -147,7 +169,7 @@ $ node build/src/cli/schema-diff.js \
             </article>
 
             <article class="card">
-              <span class="card-num">06 / MONETIZATION &amp; CI</span>
+              <span class="card-num">08 / MONETIZATION &amp; CI</span>
               <h3>Polar.sh License Gate &amp; SARIF 2.1.0 Diff</h3>
               <p>
                 Fail-closed online Polar.sh license validation with TTL caching plus Ed25519
@@ -156,30 +178,41 @@ $ node build/src/cli/schema-diff.js \
               </p>
               <span class="card-file">src/billing/polar-license.ts · cli/schema-diff.ts</span>
             </article>
+
+            <article class="card">
+              <span class="card-num">09 / DX &amp; BENCHMARK · NEW IN v1.1.0</span>
+              <h3>4-IDE Config CLI &amp; Live Security Benchmark</h3>
+              <p>
+                Generates paste-ready <code>${env:...}</code> configs for Claude Desktop, Cursor, VS Code,
+                and Windsurf with zero hardcoded secrets, paired with <code>npm run bench:security</code>
+                for live latency (<code>p50</code>/<code>p95</code>/<code>p99</code>) and adversarial matrix proofs.
+              </p>
+              <span class="card-file">src/cli/init-client-config.ts · scripts/bench-security.mjs</span>
+            </article>
           </div>
 
           <div class="blueprint-wrap">
             <div class="terminal-card" aria-label="Request lifecycle architecture blueprint">
               <div class="terminal-bar">
-                <span>MCPKit Pro — Request-to-Ledger Security Pipeline</span>
-                <span>MCP 2025-11-25 JSON-RPC 2.0</span>
+                <span>MCPKit Pro v1.1.0 — Request-to-Ledger Security Pipeline</span>
+                <span>MCP 2025-11-25 + RFC 9728 JSON-RPC 2.0</span>
               </div>
-              <pre class="code-block"><code>Client (Claude / Cursor / VS Code / Enterprise Agent)
+              <pre class="code-block"><code>Client (Claude Desktop / Cursor / VS Code / Windsurf / Enterprise Agent)
    │
    ├── stdio (NDJSON + Content-Length framing, zero-zombie shutdown)
-   └── Streamable HTTP + SSE (/mcp, Mcp-Session-Id tenant binding, Origin guard)
+   └── Streamable HTTP + SSE (/mcp, /.well-known/oauth-protected-resource, Origin guard)
              │
              ▼
-   ApiKeyAuthenticator (SHA-256 digest + crypto.timingSafeEqual)
-             │
+   CompositeAuthenticator: OAuth21JwtVerifier (RS256/HS256 JWKS) | ApiKeyAuthenticator (SHA-256)
+             │ (401 -> WWW-Authenticate: Bearer resource_metadata="...")
              ▼
    McpRouter (MCP 2025-11-25 JSON-RPC 2.0)
      ├─ PolarLicenseGate        (fail-closed online TTL cache + Ed25519 offline)
      ├─ TokenBucketRateLimiter  (bounded per-tenant/key quotas, 429 Retry-After)
-     ├─ RBAC Scope &amp; Strict JSON Schema Validator
+     ├─ RBAC Scope &amp; Strict JSON Schema Validator (403 -> insufficient_scope)
      ├─ Idempotency-Key Store   (persistent replay / -32009 payload conflict)
-     ├─ Tool / Resource / Prompt Handler (+ SsrfGuard on outbound HTTP)
-     ├─ ZeroLeakRedactor        (3-layer recursive scrub before LLM sees output)
+     ├─ Tool / Resource / Prompt Handler (+ SsrfGuard / Read-Only SQLite PRAGMA query_only)
+     ├─ ZeroLeakRedactor        (3-layer recursive PII &amp; secret scrub before LLM sees output)
      └─ WalAuditLedger          (node:sqlite WAL + SHA-256 chain + verifyChain())</code></pre>
             </div>
           </div>
@@ -189,30 +222,32 @@ $ node build/src/cli/schema-diff.js \
       <section id="security" class="section">
         <div class="container">
           <div class="section-header">
-            <p class="section-label">Verified Security Benchmark Matrix</p>
-            <h2>Adversarial Verification Results &amp; Engineering Comparison</h2>
+            <p class="section-label">Verified Security &amp; Performance Benchmark Matrix (v1.1.0)</p>
+            <h2>Live Measured Latency &amp; Adversarial Verification Results</h2>
             <p>
-              Every security primitive in <code>mcpkit-pro-v1.0.0.zip</code> is verified against
-              deterministic unit, E2E, and adversarial red-team test cases on Node.js 24 prior to release.
+              Every security primitive and HTTP latency metric in <code>mcpkit-pro-v1.1.0.zip</code> is
+              measured live via <code>npm run bench:security</code> and <code>npm test</code> on Node.js
+              <code>v24.11.1</code> (<code>win32/x64</code>) over the complete RS256 JWT + RBAC + Read-Only
+              SQLite + 3-Layer Redactor + WAL SHA-256 Audit pipeline.
             </p>
           </div>
 
           <div class="metric-grid" aria-label="Key verification metrics">
             <div class="metric-card">
-              <div class="metric-value">15 / 15</div>
-              <div class="metric-label">SSRF bypass &amp; private-network vectors blocked</div>
+              <div class="metric-value">0.79 ms</div>
+              <div class="metric-label">Live HTTP p50 latency (<code>p95 1.46 ms</code> · <code>p99 1.94 ms</code>)</div>
             </div>
             <div class="metric-card">
-              <div class="metric-value">12 / 12</div>
-              <div class="metric-label">Automated tests passing (stdio + HTTP/SSE E2E)</div>
+              <div class="metric-value">1,167 req/s</div>
+              <div class="metric-label">Concurrent Streamable HTTP throughput (RS256 + SQLite + WAL)</div>
             </div>
             <div class="metric-card">
-              <div class="metric-value">0 Deps</div>
-              <div class="metric-label">External runtime packages in <code>dependencies: {}</code></div>
+              <div class="metric-value">31 / 31</div>
+              <div class="metric-label">Adversarial vectors blocked (15 SSRF · 6 OAuth2.1 · 10 SQL)</div>
             </div>
             <div class="metric-card">
-              <div class="metric-value">3 Layers</div>
-              <div class="metric-label">Recursive DLP redaction before output hits LLM</div>
+              <div class="metric-value">19 / 19</div>
+              <div class="metric-label">Automated unit, adversarial &amp; live E2E tests passing · 0 deps</div>
             </div>
           </div>
 
@@ -220,9 +255,9 @@ $ node build/src/cli/schema-diff.js \
             <table>
               <thead>
                 <tr>
-                  <th>Security Control</th>
-                  <th>Adversarial Vectors Verified</th>
-                  <th>Result</th>
+                  <th>Security Control / Benchmark</th>
+                  <th>Adversarial Vectors &amp; Live Workload Verified</th>
+                  <th>Measured Result</th>
                 </tr>
               </thead>
               <tbody>
@@ -239,11 +274,30 @@ $ node build/src/cli/schema-diff.js \
                   <td><span class="badge-pass">15 / 15 BLOCKED</span></td>
                 </tr>
                 <tr>
+                  <td><strong>OAuth 2.1 RFC 9728 &amp; JWT</strong></td>
+                  <td>
+                    <code>alg: "none"</code>, HS256/RSA public-key confusion, wrong <code>aud</code>,
+                    wrong <code>iss</code>, expired <code>exp</code>, future <code>nbf</code>, plus live
+                    <code>GET /.well-known/oauth-protected-resource</code> and <code>401 WWW-Authenticate</code>
+                  </td>
+                  <td><span class="badge-pass">6 / 6 BLOCKED · RFC 9728</span></td>
+                </tr>
+                <tr>
+                  <td><strong>SQL Analytics Read-Only Guard</strong></td>
+                  <td>
+                    <code>PRAGMA query_only = ON</code>; blocks <code>INSERT</code>, <code>UPDATE</code>,
+                    <code>DELETE</code>, <code>DROP</code>, <code>ATTACH</code>, <code>ALTER</code>,
+                    <code>PRAGMA</code>, stacked <code>;</code>, <code>sqlite_master</code>, and
+                    comma-join unlisted tables + row/time cutoffs &amp; automatic PII scrubbing
+                  </td>
+                  <td><span class="badge-pass">10 / 10 BLOCKED · 0 LEAKS</span></td>
+                </tr>
+                <tr>
                   <td><strong>3-Layer Zero-Leak Redactor</strong></td>
                   <td>
                     Runtime-concatenated API secrets, nested URL-encoded <code>access_token</code>
                     params, JWTs, Bearer/Basic headers, PEM keys, DB URLs, Luhn credit cards,
-                    MOD-97 IBANs, SSNs, and circular JS object references
+                    MOD-97 IBANs, SSNs, emails, and circular JS object references
                   </td>
                   <td><span class="badge-pass">PASS · 0 LEAKS</span></td>
                 </tr>
@@ -252,27 +306,26 @@ $ node build/src/cli/schema-diff.js \
                   <td>
                     Verified <code>journal_mode=wal</code>; direct SQL <code>UPDATE</code> tampering
                     on stored audit rows immediately caught by <code>verifyChain()</code>
-                    (<code>ok=false</code>, <code>brokenAtSeq=1</code>)
+                    (<code>ok=false</code>, <code>brokenAtSeq=1</code>); <code>540</code> post-burst entries verified
                   </td>
                   <td><span class="badge-pass">TAMPER CAUGHT</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Auth, RBAC, Rate Limit &amp; License Gate</strong></td>
+                  <td><strong>Live Streamable HTTP Latency</strong></td>
                   <td>
-                    Constant-time <code>timingSafeEqual</code> on SHA-256 key digests, wildcard RBAC
-                    scopes, token-bucket <code>429 Retry-After</code>, Polar.sh fail-closed offline
-                    gate + Ed25519 air-gapped verification
+                    Full pipeline (<code>RS256</code> JWT + RBAC + Read-Only SQLite + 3-Layer Redactor + WAL Audit):
+                    <code>200</code> sequential reqs (<code>1,161.6 req/s</code>) + <code>320</code> concurrent reqs (<code>c=8</code>, <code>1,167.7 req/s</code>)
                   </td>
-                  <td><span class="badge-pass">PASS · FAIL-CLOSED</span></td>
+                  <td><span class="badge-pass">p50 0.79 ms · p99 1.94 ms</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Transports, SARIF CLI &amp; Deterministic ZIP</strong></td>
+                  <td><strong>Transports, IDE CLI &amp; SARIF 2.1.0</strong></td>
                   <td>
-                    Live <code>stdio</code> subprocess E2E + live Streamable HTTP/SSE E2E,
-                    <code>schema-diff.js --format sarif --fail-on error</code> (Exit 0, SARIF 2.1.0),
-                    and double-run byte-identical SHA-256 ZIP build
+                    Live <code>stdio</code> E2E (Acme CRM + SQL Analytics), live Streamable HTTP/SSE E2E,
+                    4-IDE <code>${env:...}</code> config generator, dual <code>schema-diff.js --format sarif</code>,
+                    and clean extracted ZIP <code>npm ci &amp;&amp; npm test</code>
                   </td>
-                  <td><span class="badge-pass">12 / 12 PASS</span></td>
+                  <td><span class="badge-pass">19 / 19 PASS</span></td>
                 </tr>
               </tbody>
             </table>
@@ -284,7 +337,7 @@ $ node build/src/cli/schema-diff.js \
                 <tr>
                   <th>Requirement</th>
                   <th>Typical Prototype MCP Server</th>
-                  <th>MCPKit Pro Starter Kit</th>
+                  <th>MCPKit Pro v1.1.0 Starter Kit</th>
                 </tr>
               </thead>
               <tbody>
@@ -294,14 +347,19 @@ $ node build/src/cli/schema-diff.js \
                   <td class="status-good">0 external runtime dependencies (Node 24 built-ins only)</td>
                 </tr>
                 <tr>
-                  <td>Transport &amp; Process Hygiene</td>
-                  <td class="status-bad">Single transport, orphaned stdio child processes</td>
-                  <td class="status-good">Dual stdio (NDJSON + Content-Length) &amp; Streamable HTTP/SSE with graceful shutdown</td>
+                  <td>MCP 2025-11-25 Authorization</td>
+                  <td class="status-bad">Static shared secret or unauthenticated HTTP</td>
+                  <td class="status-good">RFC 9728 Protected Resource Metadata + pure node:crypto HS256/RS256 JWKS + SHA-256 API keys</td>
+                </tr>
+                <tr>
+                  <td>Database / SQL Tool Safety</td>
+                  <td class="status-bad">Raw SQL string passed to writable DB connection</td>
+                  <td class="status-good">PRAGMA query_only=ON + allowlisted parameterized SELECT + row/timeout caps + PII redaction</td>
                 </tr>
                 <tr>
                   <td>Secret &amp; PII Exposure</td>
                   <td class="status-bad">Raw DB rows and stack traces leaked into LLM context</td>
-                  <td class="status-good">3-layer recursive redactor (keys, URLs, JWT/PEM, Luhn CC, MOD-97 IBAN)</td>
+                  <td class="status-good">3-layer recursive redactor (keys, URLs, JWT/PEM, Luhn CC, MOD-97 IBAN, SSN, email)</td>
                 </tr>
                 <tr>
                   <td>Outbound HTTP Tools</td>
@@ -309,14 +367,9 @@ $ node build/src/cli/schema-diff.js \
                   <td class="status-good">15-vector CIDR/IPv6/NAT64/6to4 + DNS rebinding + redirect-blocking guard</td>
                 </tr>
                 <tr>
-                  <td>Tool Retries &amp; Auditability</td>
-                  <td class="status-bad">Duplicate writes on LLM retry; mutable text logs</td>
-                  <td class="status-good">Persistent Idempotency-Key store + tamper-evident WAL SHA-256 chain</td>
-                </tr>
-                <tr>
-                  <td>CI Schema Stability</td>
-                  <td class="status-bad">Silent breaking changes break downstream agents</td>
-                  <td class="status-good">Automated <code>tools/list</code> diff CLI emitting SARIF 2.1.0 &amp; CI exit codes</td>
+                  <td>IDE Onboarding &amp; CI Stability</td>
+                  <td class="status-bad">Hardcoded keys pasted in JSON; silent breaking schema drift</td>
+                  <td class="status-good">4-IDE <code>${env:...}</code> config generator + automated SARIF 2.1.0 <code>tools/list</code> diff CLI</td>
                 </tr>
               </tbody>
             </table>
@@ -328,7 +381,7 @@ $ node build/src/cli/schema-diff.js \
         <div class="container">
           <div class="section-header">
             <p class="section-label">Deliverable Breakdown &amp; Checksum</p>
-            <h2>What Ships Inside <code>mcpkit-pro-v1.0.0.zip</code></h2>
+            <h2>What Ships Inside <code>mcpkit-pro-v1.1.0.zip</code></h2>
             <p>
               Clean TypeScript source code you fully own and customize under your commercial license —
               no opaque binaries, no telemetry beacons, and no vendor lock-in. The paid source archive
@@ -338,56 +391,61 @@ $ node build/src/cli/schema-diff.js \
 
           <div class="split-grid">
             <div class="panel">
-              <h3>Core TypeScript Architecture &amp; Reference App</h3>
+              <h3>Core TypeScript Architecture &amp; Two Reference Servers</h3>
               <ul class="check-list">
-                <li><strong>MCP 2025-11-25 Router:</strong> Full support for <code>initialize</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>, <code>resources/list</code>, <code>resources/read</code>, <code>prompts/list</code>, and <code>prompts/get</code> with strict JSON Schema validation.</li>
-                <li><strong>Acme CRM Reference Server (<code>examples/acme-crm-mcp/</code>):</strong> 3 real tools (<code>search_records</code> with live redaction, <code>create_ticket</code> with idempotency, <code>fetch_webhook_doc</code> via SSRF guard), 2 resources, and 1 prompt ready in 60 seconds.</li>
-                <li><strong>Adversarial Test Suite (<code>test/</code>):</strong> Unit, SQL-level tamper verification, SSRF bypass attempts, live <code>stdio</code> subprocess E2E, and live Streamable HTTP + SSE E2E.</li>
-                <li><strong>Deployment Ready:</strong> Multi-stage non-root Node 24 <code>Dockerfile</code>, GitHub Actions CI workflow with SARIF upload, and deterministic ZIP packager.</li>
+                <li><strong>MCP 2025-11-25 Router &amp; OAuth 2.1 RFC 9728:</strong> Full JSON-RPC lifecycle, strict JSON Schema validation, <code>/.well-known/oauth-protected-resource</code>, <code>WWW-Authenticate</code> challenges, and HS256/RS256 JWKS verification.</li>
+                <li><strong>Reference Server #1 — Acme CRM (<code>examples/acme-crm-mcp/</code>):</strong> <code>search_records</code> (live redaction), <code>create_ticket</code> (persistent idempotency), and <code>fetch_webhook_doc</code> (15/15 SSRF guard).</li>
+                <li><strong>Reference Server #2 — SQL Analytics (<code>examples/sql-analytics-mcp/</code>):</strong> <code>PRAGMA query_only = ON</code>, allowlisted parameterized <code>SELECT</code>, row/timeout caps, integer-cent revenue KPIs, and automatic 3-layer PII scrubbing.</li>
+                <li><strong>Developer &amp; DevOps Tooling:</strong> 4-IDE <code>${env:...}</code> config CLI, live <code>bench:security</code> harness, SARIF 2.1.0 schema-diff CLI, non-root Node 24 <code>Dockerfile</code>, GitHub Actions CI, and <code>19/19 PASS</code> tests.</li>
               </ul>
             </div>
 
             <div class="terminal-card" aria-label="Commercial starter kit archive file tree">
               <div class="terminal-bar">
-                <span>mcpkit-pro-v1.0.0.zip (35 entries)</span>
+                <span>mcpkit-pro-v1.1.0.zip (44 entries)</span>
                 <span>TypeScript Strict Mode</span>
               </div>
-              <pre class="code-block"><code>mcpkit-pro-v1.0.0/
+              <pre class="code-block"><code>mcpkit-pro-v1.1.0/
 ├── src/
 │   ├── server/mcp-router.ts          <span class="code-comment"># MCP 2025-11-25</span>
 │   ├── transport/stdio.ts            <span class="code-comment"># NDJSON + CL</span>
-│   ├── transport/streamable-http.ts  <span class="code-comment"># HTTP + SSE</span>
+│   ├── transport/streamable-http.ts  <span class="code-comment"># HTTP + SSE + RFC 9728</span>
+│   ├── security/oauth21.ts           <span class="code-comment"># HS256/RS256 JWKS</span>
 │   ├── security/auth-ratelimit.ts    <span class="code-comment"># RBAC + bucket</span>
 │   ├── security/redactor.ts          <span class="code-comment"># 3-layer DLP</span>
 │   ├── security/ssrf.ts              <span class="code-comment"># 15/15 SSRF guard</span>
 │   ├── audit/wal-ledger.ts           <span class="code-comment"># WAL SHA-256</span>
 │   ├── billing/polar-license.ts      <span class="code-comment"># Polar + Ed25519</span>
+│   ├── cli/init-client-config.ts     <span class="code-comment"># 4-IDE ${env:} CLI</span>
 │   └── cli/schema-diff.ts            <span class="code-comment"># SARIF 2.1.0</span>
-├── examples/acme-crm-mcp/            <span class="code-comment"># 60s CRM demo</span>
-├── test/                             <span class="code-comment"># 12/12 Unit + E2E</span>
+├── examples/
+│   ├── acme-crm-mcp/                 <span class="code-comment"># CRM + SSRF + Idem</span>
+│   └── sql-analytics-mcp/            <span class="code-comment"># Read-Only SQLite</span>
+├── test/                             <span class="code-comment"># 19/19 Unit + E2E</span>
+├── scripts/bench-security.mjs        <span class="code-comment"># Latency + Red-Team</span>
+├── scripts/package-kit.mjs           <span class="code-comment"># Reproducible ZIP</span>
 ├── Dockerfile                        <span class="code-comment"># Non-root Node 24</span>
-├── .github/workflows/ci.yml          <span class="code-comment"># CI + SARIF gate</span>
-└── scripts/package-kit.mjs           <span class="code-comment"># Reproducible ZIP</span></code></pre>
+└── .github/workflows/ci.yml          <span class="code-comment"># CI + SARIF gate</span></code></pre>
             </div>
           </div>
 
           <div class="checksum-card" aria-label="Release artifact integrity checksum">
             <div class="checksum-header">
-              <h3>Published Release Integrity Manifest (<code>v1.0.0</code>)</h3>
+              <h3>Published Release Integrity Manifest (<code>v1.1.0</code>)</h3>
               <span class="badge-pass">REPRODUCIBLE BUILD</span>
             </div>
             <div class="checksum-meta">
-              <span>Artifact: <code>mcpkit-pro-v1.0.0.zip</code></span>
-              <span>Size: <code>85,675 bytes</code></span>
-              <span>Entries: <code>35 POSIX files</code></span>
+              <span>Artifact: <code>mcpkit-pro-v1.1.0.zip</code></span>
+              <span>Size: <code>125,267 bytes</code></span>
+              <span>Entries: <code>44 POSIX files</code></span>
               <span>Runtime Deps: <code>0</code></span>
             </div>
             <div class="sha-box">
               SHA-256:
-              <code class="sha-digest">99c042f30a23885a216667659114dd8490ecbf28ce8d55c941b3598ec3ab27c8</code>
+              <code class="sha-digest">529b09d8f53581258a9527b73be5ac017b0bba17b5068d7b99622644e95f5e6b</code>
             </div>
             <p class="panel-lead">
-              Every customer download includes <code>mcpkit-pro-v1.0.0.zip.sha256</code> so your
+              Every customer download includes <code>mcpkit-pro-v1.1.0.zip.sha256</code> so your
               security team can verify byte-for-byte archive authenticity before extraction.
             </p>
           </div>
@@ -400,7 +458,7 @@ $ node build/src/cli/schema-diff.js \
             <p class="section-label">Simple One-Time Commercial Licensing</p>
             <h2>Pay Once. Deploy Forever. Zero Recurring Tax.</h2>
             <p>
-              Full TypeScript source code ZIP + commercial license key issued by VeriStack Studio
+              Full TypeScript source code ZIP (<code>v1.1.0</code>) + commercial license key issued by VeriStack Studio
               (<code>ngrey9-studio</code>).
             </p>
           </div>
@@ -421,9 +479,9 @@ $ node build/src/cli/schema-diff.js \
               <ul class="check-list">
                 <li><strong>1 individual developer</strong> perpetual commercial license</li>
                 <li>Use in unlimited personal projects + <strong>1 commercial production product</strong></li>
-                <li>Complete Node.js 24 TypeScript source ZIP + SHA-256 checksum</li>
-                <li>All 6 security/reliability modules + Acme CRM reference server</li>
-                <li>Dockerfile, GitHub Actions CI + SARIF 2.1.0 schema-diff CLI</li>
+                <li>Complete Node.js 24 TypeScript <code>v1.1.0</code> ZIP + SHA-256 checksum</li>
+                <li>OAuth 2.1 RFC 9728, 3-layer DLP, 15/15 SSRF guard, Acme CRM &amp; Read-Only SQLite Analytics servers</li>
+                <li>4-IDE config CLI, live <code>bench:security</code> harness, Dockerfile, CI + SARIF 2.1.0 diff</li>
               </ul>
               <div class="price-actions">
                 <a
@@ -458,9 +516,9 @@ $ node build/src/cli/schema-diff.js \
               <ul class="check-list">
                 <li><strong>Unlimited developers</strong> within one company or agency</li>
                 <li><strong>Unlimited commercial products &amp; unlimited client deployments</strong></li>
-                <li>Complete Node.js 24 TypeScript source ZIP + Agency license key (<code>MCPKIT-AGENCY-</code>)</li>
-                <li>Offline Ed25519 air-gapped license verification helper included</li>
-                <li>Priority email engineering support for architecture &amp; deployment</li>
+                <li>Complete Node.js 24 TypeScript <code>v1.1.0</code> ZIP + Agency license key (<code>MCPKIT-AGENCY-</code>)</li>
+                <li>OAuth 2.1 RFC 9728 + Read-Only SQL Analytics server + offline Ed25519 air-gapped helper</li>
+                <li>Priority email engineering support for architecture &amp; VPC deployment</li>
               </ul>
               <div class="price-actions">
                 <a
@@ -483,9 +541,9 @@ $ node build/src/cli/schema-diff.js \
 
           <div class="fulfillment-note">
             <strong>Transparent Fulfillment Notice:</strong> Self-serve Polar.sh checkout links for
-            VeriStack Studio (<code>ngrey9-studio</code>) are being finalized for instant checkout.
+            VeriStack Studio (<code>ngrey9-studio</code>) are provisioned upon request.
             Use the contact form or direct email above to receive an immediate payment link or invoice
-            and instant delivery of <code>mcpkit-pro-v1.0.0.zip</code> + commercial license key.
+            and instant delivery of <code>mcpkit-pro-v1.1.0.zip</code> + commercial license key.
           </div>
         </div>
       </section>
@@ -500,6 +558,19 @@ $ node build/src/cli/schema-diff.js \
 
           <article class="release-entry">
             <div class="release-entry-head">
+              <h3>v1.1.0 — OAuth 2.1 RFC 9728, Read-Only SQL Analytics, 4-IDE CLI &amp; Live Benchmarks</h3>
+              <span class="release-date">2026-12-26 · SHA-256 Verified</span>
+            </div>
+            <ul class="check-list">
+              <li><strong>OAuth 2.1 Protected Resource Metadata (RFC 9728):</strong> Added <code>/.well-known/oauth-protected-resource</code>, <code>401 WWW-Authenticate: Bearer resource_metadata="..."</code>, pure <code>node:crypto</code> HS256 &amp; RS256 JWKS verification (<code>6/6</code> adversarial JWT attacks blocked), and <code>CompositeAuthenticator</code>.</li>
+              <li><strong>Reference Server #2 (<code>examples/sql-analytics-mcp/</code>):</strong> Enterprise read-only SQLite analytics server with <code>PRAGMA query_only = ON</code>, allowlisted parameterized <code>SELECT</code> (<code>10/10</code> write/DDL/injection blocks), row &amp; timeout budgets, and automatic 3-layer PII redaction.</li>
+              <li><strong>4-IDE Config CLI &amp; Live Security Benchmark:</strong> Added <code>mcpkit-init-client</code> (Claude Desktop, Cursor, VS Code, Windsurf with <code>${env:...}</code>) and <code>npm run bench:security</code> (verified live HTTP <code>p50 0.79 ms</code> / <code>p95 1.46 ms</code> / <code>p99 1.94 ms</code>, <code>1,167.7 req/s</code> concurrent).</li>
+              <li><strong>Verified Customer Release Archive:</strong> <code>mcpkit-pro-v1.1.0.zip</code> (<code>125,267 bytes</code>, <code>44</code> POSIX entries, <code>19/19 PASS</code> automated tests, <code>0</code> external runtime dependencies).</li>
+            </ul>
+          </article>
+
+          <article class="release-entry table-spacer">
+            <div class="release-entry-head">
               <h3>v1.0.0 — Initial Commercial Release</h3>
               <span class="release-date">2026-12-26 · SHA-256 Verified</span>
             </div>
@@ -507,7 +578,7 @@ $ node build/src/cli/schema-diff.js \
               <li><strong>Core MCP 2025-11-25 Stack:</strong> Dual <code>stdio</code> (NDJSON + <code>Content-Length</code>) and Streamable HTTP/SSE transports with <code>Mcp-Session-Id</code> tenant binding and zero-zombie graceful shutdown.</li>
               <li><strong>Hardened Security Controls:</strong> Constant-time SHA-256 API key RBAC + token bucket, 3-layer recursive Zero-Leak Redactor, and 15/15 verified SSRF egress guard.</li>
               <li><strong>Tamper-Evident Audit &amp; CI Gate:</strong> Native <code>node:sqlite</code> WAL SHA-256 hash chain + <code>Idempotency-Key</code> deduplication, Polar.sh fail-closed + Ed25519 offline license gate, and SARIF 2.1.0 <code>schema-diff</code> CLI.</li>
-              <li><strong>Verified Customer Release Archive:</strong> <code>mcpkit-pro-v1.0.0.zip</code> (<code>85,675 bytes</code>, <code>35</code> POSIX entries, <code>12/12 PASS</code> automated tests, <code>0</code> external runtime dependencies).</li>
+              <li><strong>Verified Release Archive:</strong> <code>mcpkit-pro-v1.0.0.zip</code> (<code>85,675 bytes</code>, <code>35</code> POSIX entries, <code>12/12 PASS</code> automated tests).</li>
             </ul>
           </article>
         </div>
@@ -522,14 +593,14 @@ $ node build/src/cli/schema-diff.js \
 
           <div class="faq-list">
             <details class="faq-item">
-              <summary>Does MCPKit Pro really have zero external runtime dependencies?</summary>
+              <summary>Does MCPKit Pro v1.1.0 really have zero external runtime dependencies — even with OAuth 2.1 JWT?</summary>
               <p>
                 Yes. <code>package.json</code> ships with <code>"dependencies": {}</code>. All JSON-RPC
-                routing, dual stdio framing, HTTP/SSE transport, SHA-256 constant-time auth, SSRF IP/DNS
-                checks, Ed25519 signature verification, and SQLite WAL persistence rely exclusively on
-                Node.js 24 built-in modules (<code>node:http</code>, <code>node:crypto</code>,
-                <code>node:sqlite</code>, <code>node:dns/promises</code>, <code>node:net</code>).
-                Only <code>typescript</code> and <code>@types/node</code> are used at build time.
+                routing, dual stdio framing, HTTP/SSE transport, RFC 9728 OAuth 2.1 HS256/RS256 JWKS verification,
+                SHA-256 constant-time auth, SSRF IP/DNS checks, Ed25519 signature verification, and SQLite WAL
+                persistence rely exclusively on Node.js 24 built-in modules (<code>node:http</code>,
+                <code>node:crypto</code>, <code>node:sqlite</code>, <code>node:dns/promises</code>,
+                <code>node:net</code>). Only <code>typescript</code> and <code>@types/node</code> are used at build time.
               </p>
             </details>
 
@@ -537,10 +608,10 @@ $ node build/src/cli/schema-diff.js \
               <summary>Why is the TypeScript source code not stored in this public documentation repository?</summary>
               <p>
                 MCPKit Pro is commercial software licensed under a one-time Solo ($79) or Agency Unlimited ($199)
-                license. This public site publishes the complete architecture blueprint, verified adversarial
-                benchmark matrix, release SHA-256 manifest, legal policies, and changelog so engineering teams
+                license. This public site publishes the complete architecture blueprint, live measured security &amp;
+                latency benchmarks, release SHA-256 manifest, legal policies, and changelog so engineering teams
                 can complete technical due diligence prior to purchase. Full source code is delivered in
-                <code>mcpkit-pro-v1.0.0.zip</code> upon license purchase.
+                <code>mcpkit-pro-v1.1.0.zip</code> upon license purchase.
               </p>
             </details>
 
