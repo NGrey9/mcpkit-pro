@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MCPKit Pro">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <path d="M32 10 L50 18 V33 C50 44.5 42.4 51.8 32 55 C21.6 51.8 14 44.5 14 33 V18 Z" fill="none" stroke="url(#accent)" stroke-width="3.2" stroke-linejoin="round"/>
+  <circle cx="32" cy="26" r="4" fill="#22d3ee"/>
+  <circle cx="23" cy="39" r="3.5" fill="#10b981"/>
+  <circle cx="41" cy="39" r="3.5" fill="#10b981"/>
+  <path d="M30 29.5 L25 36 M34 29.5 L39 36 M26.5 39 H37.5" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

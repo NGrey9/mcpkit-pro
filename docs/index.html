@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MCPKit Pro v1.0.0 — Production-Hardened MCP Server Starter Kit</title>
+    <meta
+      name="description"
+      content="Ship commercial Model Context Protocol (2025-11-25) servers on Node.js 24 TypeScript with 0 runtime dependencies, dual stdio + Streamable HTTP/SSE, RBAC, 3-layer PII/secret redaction, 15/15 SSRF guard, SQLite WAL SHA-256 audit ledger, and SARIF 2.1.0 schema diff."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html">
+          <img class="brand-mark" src="./favicon.svg" alt="MCPKit Pro emblem" width="30" height="30" />
+          <span>MCPKit Pro</span>
+          <span class="brand-tag">v1.0.0</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#architecture">Architecture</a>
+          <a href="#security">Benchmarks</a>
+          <a href="#contents">Release Kit</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#changelog">Changelog</a>
+          <a class="btn btn-primary btn-sm" href="#pricing">Get Starter Kit</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">Node.js 24 TypeScript · MCP 2025-11-25 · 0 Runtime Dependencies</div>
+            <h1>Ship Production-Hardened MCP Servers in Hours, Not 5 Weeks.</h1>
+            <p class="hero-lead">
+              A complete commercial starter kit built for CTOs, SaaS teams, and AI agencies.
+              Skip reinventing dual transports, tenant RBAC, 3-layer secret redaction, 15/15 SSRF
+              defenses, tamper-evident SQLite WAL auditing, and SARIF 2.1.0 CI schema gates.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#pricing">View Licensing — $79 / $199</a>
+              <a class="btn btn-secondary" href="#security">Inspect Security Matrix</a>
+            </div>
+            <ul class="spec-pills" aria-label="Technical specifications">
+              <li>dependencies: {}</li>
+              <li>15/15 SSRF Blocked</li>
+              <li>3-Layer Zero-Leak Redactor</li>
+              <li>node:sqlite WAL Hash Chain</li>
+              <li>SARIF 2.1.0 CI Diff</li>
+            </ul>
+          </div>
+
+          <div class="terminal-card" aria-label="60-second quickstart preview">
+            <div class="terminal-bar">
+              <span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span>mcpkit-pro-v1.0.0 — 60s quickstart</span>
+            </div>
+            <pre class="code-block"><code><span class="code-comment"># 1. Verify types + unit, adversarial &amp; E2E tests</span>
+$ npm install &amp;&amp; npm run typecheck &amp;&amp; npm test
+<span class="code-ok">✔ 12/12 tests passing (stdio + HTTP/SSE E2E)</span>
+
+<span class="code-comment"># 2. Run Acme CRM server (Streamable HTTP + SSE)</span>
+$ npm run example:http
+<span class="code-accent">[acme-crm-mcp] Listening on http://127.0.0.1:8787/mcp</span>
+
+<span class="code-comment"># 3. CI breaking-change gate (SARIF 2.1.0)</span>
+$ node build/src/cli/schema-diff.js \
+    --baseline examples/acme-crm-mcp/baseline-tools.json \
+    --candidate candidate-tools.json --format sarif
+<span class="code-ok">Exit 0 · 0 breaking changes · SARIF 2.1.0 ready</span></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="section">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-label">Architecture Blueprint · 6 Production Bottlenecks Solved</p>
+            <h2>Every Hard Security &amp; Reliability Primitive, Pre-Wired</h2>
+            <p>
+              Prototype MCP scripts fail enterprise security reviews. MCPKit Pro ships six strictly
+              typed TypeScript modules built exclusively on Node.js 24 standard library primitives with
+              zero third-party runtime supply-chain risk.
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="card">
+              <span class="card-num">01 / DUAL TRANSPORT</span>
+              <h3>stdio &amp; Streamable HTTP + SSE</h3>
+              <p>
+                Handles both NDJSON and <code>Content-Length</code> stdio framing plus Streamable HTTP/SSE
+                with tenant-bound <code>Mcp-Session-Id</code>, DNS-rebinding <code>Origin</code> checks,
+                and zero-zombie shutdown on <code>SIGTERM</code>/<code>SIGINT</code>/EOF.
+              </p>
+              <span class="card-file">src/transport/stdio.ts · streamable-http.ts</span>
+            </article>
+
+            <article class="card">
+              <span class="card-num">02 / AUTH &amp; QUOTAS</span>
+              <h3>Scoped Multi-Tenant RBAC &amp; Token Bucket</h3>
+              <p>
+                Constant-time <code>crypto.timingSafeEqual</code> against SHA-256 API key digests
+                (Bearer &amp; <code>X-API-Key</code>), key revocation/expiry, wildcard tool scopes
+                (<code>crm:read</code>, <code>crm:*</code>), and bounded-memory token-bucket rate limiting with <code>429 Retry-After</code>.
+              </p>
+              <span class="card-file">src/security/auth-ratelimit.ts</span>
+            </article>
+
+            <article class="card">
+              <span class="card-num">03 / DATA LOSS PREVENTION</span>
+              <h3>3-Layer Zero-Leak Output Redactor</h3>
+              <p>
+                Recursively scrubs sensitive keys, nested URL-encoded query/fragment secrets, JWTs,
+                Bearer/Basic auth, PEM private keys, DB URLs, API tokens, Luhn-verified credit cards,
+                MOD-97 verified IBANs, SSNs, and circular object references before any tool output reaches the LLM.
+              </p>
+              <span class="card-file">src/security/redactor.ts</span>
+            </article>
+
+            <article class="card">
+              <span class="card-num">04 / EGRESS DEFENSE</span>
+              <h3>Hardened Outbound SSRF Guard</h3>
+              <p>
+                Blocks <code>127.0.0.0/8</code>, <code>10/8</code>, <code>172.16/12</code>,
+                <code>192.168/16</code>, <code>169.254/16</code>, <code>100.64/10</code>,
+                <code>0.0.0.0/8</code>, <code>::1</code>, <code>::ffff:0:0/96</code>,
+                <code>fc00::/7</code>, <code>fe80::/10</code>, NAT64, 6to4, <code>file:///</code>,
+                embedded credentials, DNS rebinding, redirects, and oversized bodies.
+              </p>
+              <span class="card-file">src/security/ssrf.ts</span>
+            </article>
+
+            <article class="card">
+              <span class="card-num">05 / AUDIT &amp; RELIABILITY</span>
+              <h3>Idempotency &amp; SQLite WAL Hash Chain</h3>
+              <p>
+                Built directly on Node 24's native <code>node:sqlite</code> in WAL mode (<code>synchronous=FULL</code>).
+                Persists <code>Idempotency-Key</code> deduplication (detecting payload conflicts with <code>-32009</code>)
+                and an append-only SHA-256 hash-chained audit ledger with <code>verifyChain()</code>.
+              </p>
+              <span class="card-file">src/audit/wal-ledger.ts</span>
+            </article>
+
+            <article class="card">
+              <span class="card-num">06 / MONETIZATION &amp; CI</span>
+              <h3>Polar.sh License Gate &amp; SARIF 2.1.0 Diff</h3>
+              <p>
+                Fail-closed online Polar.sh license validation with TTL caching plus Ed25519
+                offline air-gapped envelopes. Ships with a CI breaking-change detector over
+                <code>tools/list</code> emitting GitHub Code Scanning SARIF 2.1.0.
+              </p>
+              <span class="card-file">src/billing/polar-license.ts · cli/schema-diff.ts</span>
+            </article>
+          </div>
+
+          <div class="blueprint-wrap">
+            <div class="terminal-card" aria-label="Request lifecycle architecture blueprint">
+              <div class="terminal-bar">
+                <span>MCPKit Pro — Request-to-Ledger Security Pipeline</span>
+                <span>MCP 2025-11-25 JSON-RPC 2.0</span>
+              </div>
+              <pre class="code-block"><code>Client (Claude / Cursor / VS Code / Enterprise Agent)
+   │
+   ├── stdio (NDJSON + Content-Length framing, zero-zombie shutdown)
+   └── Streamable HTTP + SSE (/mcp, Mcp-Session-Id tenant binding, Origin guard)
+             │
+             ▼
+   ApiKeyAuthenticator (SHA-256 digest + crypto.timingSafeEqual)
+             │
+             ▼
+   McpRouter (MCP 2025-11-25 JSON-RPC 2.0)
+     ├─ PolarLicenseGate        (fail-closed online TTL cache + Ed25519 offline)
+     ├─ TokenBucketRateLimiter  (bounded per-tenant/key quotas, 429 Retry-After)
+     ├─ RBAC Scope &amp; Strict JSON Schema Validator
+     ├─ Idempotency-Key Store   (persistent replay / -32009 payload conflict)
+     ├─ Tool / Resource / Prompt Handler (+ SsrfGuard on outbound HTTP)
+     ├─ ZeroLeakRedactor        (3-layer recursive scrub before LLM sees output)
+     └─ WalAuditLedger          (node:sqlite WAL + SHA-256 chain + verifyChain())</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="security" class="section">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-label">Verified Security Benchmark Matrix</p>
+            <h2>Adversarial Verification Results &amp; Engineering Comparison</h2>
+            <p>
+              Every security primitive in <code>mcpkit-pro-v1.0.0.zip</code> is verified against
+              deterministic unit, E2E, and adversarial red-team test cases on Node.js 24 prior to release.
+            </p>
+          </div>
+
+          <div class="metric-grid" aria-label="Key verification metrics">
+            <div class="metric-card">
+              <div class="metric-value">15 / 15</div>
+              <div class="metric-label">SSRF bypass &amp; private-network vectors blocked</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">12 / 12</div>
+              <div class="metric-label">Automated tests passing (stdio + HTTP/SSE E2E)</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">0 Deps</div>
+              <div class="metric-label">External runtime packages in <code>dependencies: {}</code></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">3 Layers</div>
+              <div class="metric-label">Recursive DLP redaction before output hits LLM</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Security Control</th>
+                  <th>Adversarial Vectors Verified</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Outbound SSRF Guard</strong></td>
+                  <td>
+                    <code>127.0.0.1</code>, <code>10/8</code>, <code>172.16/12</code>,
+                    <code>192.168/16</code>, <code>169.254.169.254</code>, <code>100.64/10</code>,
+                    <code>0.0.0.0</code>, <code>::1</code>, <code>::ffff:127.0.0.1</code>,
+                    <code>fc00::1</code>, <code>fe80::1</code>, NAT64 <code>64:ff9b::127.0.0.1</code>,
+                    6to4 <code>2002:7f00:0001::1</code>, <code>file:///</code>, URL credentials +
+                    <code>redirect: "error"</code>
+                  </td>
+                  <td><span class="badge-pass">15 / 15 BLOCKED</span></td>
+                </tr>
+                <tr>
+                  <td><strong>3-Layer Zero-Leak Redactor</strong></td>
+                  <td>
+                    Runtime-concatenated API secrets, nested URL-encoded <code>access_token</code>
+                    params, JWTs, Bearer/Basic headers, PEM keys, DB URLs, Luhn credit cards,
+                    MOD-97 IBANs, SSNs, and circular JS object references
+                  </td>
+                  <td><span class="badge-pass">PASS · 0 LEAKS</span></td>
+                </tr>
+                <tr>
+                  <td><strong>SQLite WAL SHA-256 Chain</strong></td>
+                  <td>
+                    Verified <code>journal_mode=wal</code>; direct SQL <code>UPDATE</code> tampering
+                    on stored audit rows immediately caught by <code>verifyChain()</code>
+                    (<code>ok=false</code>, <code>brokenAtSeq=1</code>)
+                  </td>
+                  <td><span class="badge-pass">TAMPER CAUGHT</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Auth, RBAC, Rate Limit &amp; License Gate</strong></td>
+                  <td>
+                    Constant-time <code>timingSafeEqual</code> on SHA-256 key digests, wildcard RBAC
+                    scopes, token-bucket <code>429 Retry-After</code>, Polar.sh fail-closed offline
+                    gate + Ed25519 air-gapped verification
+                  </td>
+                  <td><span class="badge-pass">PASS · FAIL-CLOSED</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Transports, SARIF CLI &amp; Deterministic ZIP</strong></td>
+                  <td>
+                    Live <code>stdio</code> subprocess E2E + live Streamable HTTP/SSE E2E,
+                    <code>schema-diff.js --format sarif --fail-on error</code> (Exit 0, SARIF 2.1.0),
+                    and double-run byte-identical SHA-256 ZIP build
+                  </td>
+                  <td><span class="badge-pass">12 / 12 PASS</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap table-spacer">
+            <table>
+              <thead>
+                <tr>
+                  <th>Requirement</th>
+                  <th>Typical Prototype MCP Server</th>
+                  <th>MCPKit Pro Starter Kit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Runtime Supply Chain</td>
+                  <td class="status-bad">30–120 transitive npm packages</td>
+                  <td class="status-good">0 external runtime dependencies (Node 24 built-ins only)</td>
+                </tr>
+                <tr>
+                  <td>Transport &amp; Process Hygiene</td>
+                  <td class="status-bad">Single transport, orphaned stdio child processes</td>
+                  <td class="status-good">Dual stdio (NDJSON + Content-Length) &amp; Streamable HTTP/SSE with graceful shutdown</td>
+                </tr>
+                <tr>
+                  <td>Secret &amp; PII Exposure</td>
+                  <td class="status-bad">Raw DB rows and stack traces leaked into LLM context</td>
+                  <td class="status-good">3-layer recursive redactor (keys, URLs, JWT/PEM, Luhn CC, MOD-97 IBAN)</td>
+                </tr>
+                <tr>
+                  <td>Outbound HTTP Tools</td>
+                  <td class="status-bad">Raw <code>fetch()</code> exposed to cloud metadata &amp; LAN SSRF</td>
+                  <td class="status-good">15-vector CIDR/IPv6/NAT64/6to4 + DNS rebinding + redirect-blocking guard</td>
+                </tr>
+                <tr>
+                  <td>Tool Retries &amp; Auditability</td>
+                  <td class="status-bad">Duplicate writes on LLM retry; mutable text logs</td>
+                  <td class="status-good">Persistent Idempotency-Key store + tamper-evident WAL SHA-256 chain</td>
+                </tr>
+                <tr>
+                  <td>CI Schema Stability</td>
+                  <td class="status-bad">Silent breaking changes break downstream agents</td>
+                  <td class="status-good">Automated <code>tools/list</code> diff CLI emitting SARIF 2.1.0 &amp; CI exit codes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="contents" class="section">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-label">Deliverable Breakdown &amp; Checksum</p>
+            <h2>What Ships Inside <code>mcpkit-pro-v1.0.0.zip</code></h2>
+            <p>
+              Clean TypeScript source code you fully own and customize under your commercial license —
+              no opaque binaries, no telemetry beacons, and no vendor lock-in. The paid source archive
+              is delivered upon purchase and verified against the published SHA-256 manifest below.
+            </p>
+          </div>
+
+          <div class="split-grid">
+            <div class="panel">
+              <h3>Core TypeScript Architecture &amp; Reference App</h3>
+              <ul class="check-list">
+                <li><strong>MCP 2025-11-25 Router:</strong> Full support for <code>initialize</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>, <code>resources/list</code>, <code>resources/read</code>, <code>prompts/list</code>, and <code>prompts/get</code> with strict JSON Schema validation.</li>
+                <li><strong>Acme CRM Reference Server (<code>examples/acme-crm-mcp/</code>):</strong> 3 real tools (<code>search_records</code> with live redaction, <code>create_ticket</code> with idempotency, <code>fetch_webhook_doc</code> via SSRF guard), 2 resources, and 1 prompt ready in 60 seconds.</li>
+                <li><strong>Adversarial Test Suite (<code>test/</code>):</strong> Unit, SQL-level tamper verification, SSRF bypass attempts, live <code>stdio</code> subprocess E2E, and live Streamable HTTP + SSE E2E.</li>
+                <li><strong>Deployment Ready:</strong> Multi-stage non-root Node 24 <code>Dockerfile</code>, GitHub Actions CI workflow with SARIF upload, and deterministic ZIP packager.</li>
+              </ul>
+            </div>
+
+            <div class="terminal-card" aria-label="Commercial starter kit archive file tree">
+              <div class="terminal-bar">
+                <span>mcpkit-pro-v1.0.0.zip (35 entries)</span>
+                <span>TypeScript Strict Mode</span>
+              </div>
+              <pre class="code-block"><code>mcpkit-pro-v1.0.0/
+├── src/
+│   ├── server/mcp-router.ts          <span class="code-comment"># MCP 2025-11-25</span>
+│   ├── transport/stdio.ts            <span class="code-comment"># NDJSON + CL</span>
+│   ├── transport/streamable-http.ts  <span class="code-comment"># HTTP + SSE</span>
+│   ├── security/auth-ratelimit.ts    <span class="code-comment"># RBAC + bucket</span>
+│   ├── security/redactor.ts          <span class="code-comment"># 3-layer DLP</span>
+│   ├── security/ssrf.ts              <span class="code-comment"># 15/15 SSRF guard</span>
+│   ├── audit/wal-ledger.ts           <span class="code-comment"># WAL SHA-256</span>
+│   ├── billing/polar-license.ts      <span class="code-comment"># Polar + Ed25519</span>
+│   └── cli/schema-diff.ts            <span class="code-comment"># SARIF 2.1.0</span>
+├── examples/acme-crm-mcp/            <span class="code-comment"># 60s CRM demo</span>
+├── test/                             <span class="code-comment"># 12/12 Unit + E2E</span>
+├── Dockerfile                        <span class="code-comment"># Non-root Node 24</span>
+├── .github/workflows/ci.yml          <span class="code-comment"># CI + SARIF gate</span>
+└── scripts/package-kit.mjs           <span class="code-comment"># Reproducible ZIP</span></code></pre>
+            </div>
+          </div>
+
+          <div class="checksum-card" aria-label="Release artifact integrity checksum">
+            <div class="checksum-header">
+              <h3>Published Release Integrity Manifest (<code>v1.0.0</code>)</h3>
+              <span class="badge-pass">REPRODUCIBLE BUILD</span>
+            </div>
+            <div class="checksum-meta">
+              <span>Artifact: <code>mcpkit-pro-v1.0.0.zip</code></span>
+              <span>Size: <code>85,675 bytes</code></span>
+              <span>Entries: <code>35 POSIX files</code></span>
+              <span>Runtime Deps: <code>0</code></span>
+            </div>
+            <div class="sha-box">
+              SHA-256:
+              <code class="sha-digest">99c042f30a23885a216667659114dd8490ecbf28ce8d55c941b3598ec3ab27c8</code>
+            </div>
+            <p class="panel-lead">
+              Every customer download includes <code>mcpkit-pro-v1.0.0.zip.sha256</code> so your
+              security team can verify byte-for-byte archive authenticity before extraction.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="section">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-label">Simple One-Time Commercial Licensing</p>
+            <h2>Pay Once. Deploy Forever. Zero Recurring Tax.</h2>
+            <p>
+              Full TypeScript source code ZIP + commercial license key issued by VeriStack Studio
+              (<code>ngrey9-studio</code>).
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <article class="price-card">
+              <div class="price-top">
+                <h3 class="price-tier">Solo License</h3>
+                <span class="brand-tag">Prefix: MCPKIT-</span>
+              </div>
+              <div class="price-amount">
+                <span class="price-num">$79</span>
+                <span class="price-period">USD · one-time</span>
+              </div>
+              <p class="price-desc">
+                For indie builders, solo SaaS founders, and staff engineers launching a production MCP server.
+              </p>
+              <ul class="check-list">
+                <li><strong>1 individual developer</strong> perpetual commercial license</li>
+                <li>Use in unlimited personal projects + <strong>1 commercial production product</strong></li>
+                <li>Complete Node.js 24 TypeScript source ZIP + SHA-256 checksum</li>
+                <li>All 6 security/reliability modules + Acme CRM reference server</li>
+                <li>Dockerfile, GitHub Actions CI + SARIF 2.1.0 schema-diff CLI</li>
+              </ul>
+              <div class="price-actions">
+                <a
+                  id="cta-solo"
+                  class="btn btn-secondary btn-full"
+                  href="https://ngrey9.github.io/veristack-studio/#contact"
+                  rel="noopener noreferrer"
+                >
+                  Request Solo Checkout ($79)
+                </a>
+                <a
+                  class="btn btn-sm btn-secondary btn-full"
+                  href="mailto:nguyennhanqng123@gmail.com?subject=MCPKit%20Pro%20Solo%20License%20(%2479)%20Purchase%20Request"
+                >
+                  Direct Invoice via Email
+                </a>
+              </div>
+            </article>
+
+            <article class="price-card price-card-featured">
+              <div class="price-top">
+                <h3 class="price-tier">Agency Unlimited</h3>
+                <span class="price-badge">BEST FOR TEAMS</span>
+              </div>
+              <div class="price-amount">
+                <span class="price-num">$199</span>
+                <span class="price-period">USD · one-time</span>
+              </div>
+              <p class="price-desc">
+                For AI engineering agencies, consultancies, and SaaS teams shipping MCP servers across multiple products or clients.
+              </p>
+              <ul class="check-list">
+                <li><strong>Unlimited developers</strong> within one company or agency</li>
+                <li><strong>Unlimited commercial products &amp; unlimited client deployments</strong></li>
+                <li>Complete Node.js 24 TypeScript source ZIP + Agency license key (<code>MCPKIT-AGENCY-</code>)</li>
+                <li>Offline Ed25519 air-gapped license verification helper included</li>
+                <li>Priority email engineering support for architecture &amp; deployment</li>
+              </ul>
+              <div class="price-actions">
+                <a
+                  id="cta-agency"
+                  class="btn btn-primary btn-full"
+                  href="https://ngrey9.github.io/veristack-studio/#contact"
+                  rel="noopener noreferrer"
+                >
+                  Request Agency Unlimited ($199)
+                </a>
+                <a
+                  class="btn btn-sm btn-secondary btn-full"
+                  href="mailto:nguyennhanqng123@gmail.com?subject=MCPKit%20Pro%20Agency%20Unlimited%20(%24199)%20Purchase%20Request"
+                >
+                  Direct Agency Invoice via Email
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="fulfillment-note">
+            <strong>Transparent Fulfillment Notice:</strong> Self-serve Polar.sh checkout links for
+            VeriStack Studio (<code>ngrey9-studio</code>) are being finalized for instant checkout.
+            Use the contact form or direct email above to receive an immediate payment link or invoice
+            and instant delivery of <code>mcpkit-pro-v1.0.0.zip</code> + commercial license key.
+          </div>
+        </div>
+      </section>
+
+      <section id="changelog" class="section">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-label">Release History</p>
+            <h2>Changelog</h2>
+            <p>Semantic versioned releases with reproducible SHA-256 verification manifests.</p>
+          </div>
+
+          <article class="release-entry">
+            <div class="release-entry-head">
+              <h3>v1.0.0 — Initial Commercial Release</h3>
+              <span class="release-date">2026-12-26 · SHA-256 Verified</span>
+            </div>
+            <ul class="check-list">
+              <li><strong>Core MCP 2025-11-25 Stack:</strong> Dual <code>stdio</code> (NDJSON + <code>Content-Length</code>) and Streamable HTTP/SSE transports with <code>Mcp-Session-Id</code> tenant binding and zero-zombie graceful shutdown.</li>
+              <li><strong>Hardened Security Controls:</strong> Constant-time SHA-256 API key RBAC + token bucket, 3-layer recursive Zero-Leak Redactor, and 15/15 verified SSRF egress guard.</li>
+              <li><strong>Tamper-Evident Audit &amp; CI Gate:</strong> Native <code>node:sqlite</code> WAL SHA-256 hash chain + <code>Idempotency-Key</code> deduplication, Polar.sh fail-closed + Ed25519 offline license gate, and SARIF 2.1.0 <code>schema-diff</code> CLI.</li>
+              <li><strong>Verified Customer Release Archive:</strong> <code>mcpkit-pro-v1.0.0.zip</code> (<code>85,675 bytes</code>, <code>35</code> POSIX entries, <code>12/12 PASS</code> automated tests, <code>0</code> external runtime dependencies).</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-label">Technical FAQ</p>
+            <h2>Common Questions from CTOs &amp; Lead Engineers</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Does MCPKit Pro really have zero external runtime dependencies?</summary>
+              <p>
+                Yes. <code>package.json</code> ships with <code>"dependencies": {}</code>. All JSON-RPC
+                routing, dual stdio framing, HTTP/SSE transport, SHA-256 constant-time auth, SSRF IP/DNS
+                checks, Ed25519 signature verification, and SQLite WAL persistence rely exclusively on
+                Node.js 24 built-in modules (<code>node:http</code>, <code>node:crypto</code>,
+                <code>node:sqlite</code>, <code>node:dns/promises</code>, <code>node:net</code>).
+                Only <code>typescript</code> and <code>@types/node</code> are used at build time.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Why is the TypeScript source code not stored in this public documentation repository?</summary>
+              <p>
+                MCPKit Pro is commercial software licensed under a one-time Solo ($79) or Agency Unlimited ($199)
+                license. This public site publishes the complete architecture blueprint, verified adversarial
+                benchmark matrix, release SHA-256 manifest, legal policies, and changelog so engineering teams
+                can complete technical due diligence prior to purchase. Full source code is delivered in
+                <code>mcpkit-pro-v1.0.0.zip</code> upon license purchase.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Does the Polar.sh license gate phone home on every tool call?</summary>
+              <p>
+                No. Online license validations are cached in memory for a configurable TTL (default 15 minutes)
+                and fail closed if revoked or expired. For air-gapped enterprise clusters with zero outbound
+                internet, MCPKit Pro also includes offline Ed25519 signed license envelope verification.
+                Enabling the license gate on your own server is completely optional.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Can I deploy MCPKit Pro inside client AWS/GCP/Azure VPCs?</summary>
+              <p>
+                Yes — the Agency Unlimited ($199) tier explicitly covers unlimited client deployments
+                inside customer cloud VPCs, Kubernetes clusters, or on-premise Docker hosts.
+                You may not resell the unmodified starter kit itself as a competing boilerplate.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>What is the refund policy for instant-download source code?</summary>
+              <p>
+                We offer a transparent 14-day refund policy if the kit fails to match its published SHA-256
+                checksum or fails to build/pass its documented test suite on Node.js 24 and we cannot resolve
+                the issue within 3 business days. See our full <a href="./refund.html">Refund Policy</a> for details.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          &copy; 2026 <strong>VeriStack Studio (ngrey9-studio)</strong> · MCPKit Pro ·
+          <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+        </div>
+        <nav class="footer-links" aria-label="Legal and studio links">
+          <a href="https://ngrey9.github.io/veristack-studio/" rel="noopener noreferrer">VeriStack Studio</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms &amp; License</a>
+          <a href="./refund.html">Refund Policy</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

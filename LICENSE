@@ -1,0 +1,65 @@
+MCPKit Pro — Commercial Software License & Public Documentation Notice
+Copyright (c) 2026 VeriStack Studio (ngrey9-studio · nguyennhanqng123@gmail.com)
+
+==============================================================================
+PART A — PUBLIC DOCUMENTATION & LANDING SITE (THIS REPOSITORY)
+==============================================================================
+
+This public repository (NGrey9/mcpkit-pro) hosts the commercial landing page,
+architecture blueprint, security benchmark matrix, release integrity checksums,
+legal center, and changelog for MCPKit Pro.
+
+All text, diagrams, stylesheets, icons, and documentation in this repository
+are Copyright (c) 2026 VeriStack Studio. You may view, link to, and reference
+this documentation for technical evaluation, security due diligence, and
+procurement. No right or license is granted to republish, mirror, or repackage
+these materials as a competing product or template.
+
+The paid MCPKit Pro TypeScript starter kit source code (mcpkit-pro-v1.0.0.zip)
+is NOT distributed in this repository. It is delivered exclusively under the
+Commercial License in Part B upon purchase via Polar.sh Merchant of Record or
+a direct VeriStack Studio invoice.
+
+==============================================================================
+PART B — COMMERCIAL STARTER KIT EULA (PAID SOURCE ARCHIVE)
+==============================================================================
+
+The MCPKit Pro TypeScript starter kit software ("MCPKit Pro") is licensed, not
+sold. By purchasing, downloading, or using the licensed release archive, you
+agree to the terms of the tier associated with your valid Polar.sh order or
+VeriStack Studio invoice:
+
+1. SOLO LICENSE ($79 USD One-Time)
+   - Grants one (1) individual developer a perpetual, non-exclusive, worldwide
+     right to modify, compile, and deploy MCPKit Pro inside unlimited personal
+     projects and up to one (1) commercial production product owned by the
+     licensee.
+   - May not be shared across multiple developers or bundled into client work
+     for third-party agencies.
+
+2. AGENCY UNLIMITED LICENSE ($199 USD One-Time)
+   - Grants one (1) engineering team, consultancy, or agency (unlimited
+     internal developers within the same legal entity) a perpetual,
+     non-exclusive, worldwide right to build, customize, and deploy unlimited
+     commercial MCP servers for both internal products and external paying
+     clients.
+   - Clients receive compiled/customized deployments for their own operations,
+     not a standalone redistribution license for MCPKit Pro itself.
+
+3. RESTRICTIONS (ALL TIERS)
+   - You may NOT resell, sublicense, publish publicly, or redistribute the
+     unmodified or substantially similar MCPKit Pro starter kit source code as
+     a competing template, boilerplate, SaaS starter kit, or public open-source
+     repository.
+   - You must retain this copyright notice in source copies of the kit.
+
+4. WARRANTY DISCLAIMER & LIMITATION OF LIABILITY
+   THE SOFTWARE AND DOCUMENTATION ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN
+   NO EVENT SHALL VERISTACK STUDIO BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+   LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR ITS
+   USE.
+
+Contact: VeriStack Studio (ngrey9-studio) — nguyennhanqng123@gmail.com
+Web: https://ngrey9.github.io/veristack-studio/
