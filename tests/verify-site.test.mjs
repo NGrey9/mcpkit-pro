@@ -13,6 +13,16 @@ const HTML_FILES = ['index.html', 'privacy.html', 'terms.html', 'refund.html'];
 const ALL_DOCS_FILES = [...HTML_FILES, 'styles.css', 'favicon.svg'];
 const EXPECTED_RELEASE_SHA256 =
   '529b09d8f53581258a9527b73be5ac017b0bba17b5068d7b99622644e95f5e6b';
+const EXPECTED_STRICT_CSP =
+  "default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';";
+const EXPECTED_SOLO_CHECKOUT_URL =
+  'https://buy.polar.sh/polar_cl_0mHchsCblpdbS93PtJCSiXGApQB9sij3iiEE23Hc6Et';
+const EXPECTED_AGENCY_CHECKOUT_URL =
+  'https://buy.polar.sh/polar_cl_xk6mV8sTK3shHiafTZmJAnRYEUAjFXegHNi6H2O7gVL';
+const ALLOWED_POLAR_CHECKOUT_URLS = new Set([
+  EXPECTED_SOLO_CHECKOUT_URL,
+  EXPECTED_AGENCY_CHECKOUT_URL,
+]);
 
 const VOID_TAGS = new Set([
   'area',
@@ -61,6 +71,16 @@ function inspectHtmlDocument(html, fileLabel) {
   assert.match(html, /<meta\b[^>]*name="viewport"/i, `${fileLabel}: missing viewport meta`);
   assert.match(html, /<meta\b[^>]*name="description"/i, `${fileLabel}: missing description meta`);
   assert.match(html, /<title>[^<]+<\/title>/i, `${fileLabel}: missing <title>`);
+
+  const cspMatch = html.match(
+    /<meta\b[^>]*http-equiv="Content-Security-Policy"[^>]*content="([^"]+)"/i,
+  );
+  assert.ok(cspMatch, `${fileLabel}: missing Content-Security-Policy meta tag`);
+  assert.equal(
+    cspMatch[1],
+    EXPECTED_STRICT_CSP,
+    `${fileLabel}: Strict CSP mismatch (expected connect-src 'none')`,
+  );
 
   const cleaned = html
     .replace(/<!--[\s\S]*?-->/g, '')
@@ -197,7 +217,7 @@ test('Commercial IP protection: zero paid source code, zero ZIPs, zero build art
   assert.doesNotMatch(svg, /\bon[a-z]+\s*=/i, 'docs/favicon.svg must not contain inline event handlers');
 });
 
-test('All 4 HTML pages have balanced tags, subpath-safe ./ URLs, and honest CTA targets', () => {
+test('All 4 HTML pages enforce Strict CSP, balanced tags, subpath-safe ./ URLs, and verified live Polar.sh checkout CTAs', () => {
   const parsedByFile = new Map();
 
   for (const file of HTML_FILES) {
@@ -205,7 +225,7 @@ test('All 4 HTML pages have balanced tags, subpath-safe ./ URLs, and honest CTA 
     parsedByFile.set(file, inspectHtmlDocument(content, `docs/${file}`));
   }
 
-  const allowedExternalHosts = new Set(['ngrey9.github.io']);
+  const allowedExternalHosts = new Set(['ngrey9.github.io', 'buy.polar.sh']);
 
   for (const [file, { ids, refs }] of parsedByFile.entries()) {
     let relativeLocalCount = 0;
@@ -229,15 +249,18 @@ test('All 4 HTML pages have balanced tags, subpath-safe ./ URLs, and honest CTA 
 
       if (value.startsWith('https://')) {
         const parsed = new URL(value);
-        const polarCheckoutHost = ['buy', 'polar', 'sh'].join('.');
-        assert.ok(
-          parsed.hostname !== polarCheckoutHost,
-          `docs/${file}: fake/unprovisioned Polar checkout URL forbidden until live wiring: ${value}`,
-        );
         assert.ok(
           allowedExternalHosts.has(parsed.hostname),
           `docs/${file}: unexpected external host in ${attr}="${value}"`,
         );
+        if (parsed.hostname === 'buy.polar.sh') {
+          assert.ok(
+            ALLOWED_POLAR_CHECKOUT_URLS.has(value),
+            `docs/${file}: unauthorized Polar checkout URL ${value}`,
+          );
+          assert.equal(file, 'index.html', `docs/${file}: Polar checkout links belong only on docs/index.html`);
+          continue;
+        }
         assert.ok(
           parsed.pathname.startsWith('/veristack-studio/'),
           `docs/${file}: external link must target live VeriStack Studio portal: ${value}`,
@@ -278,12 +301,20 @@ test('All 4 HTML pages have balanced tags, subpath-safe ./ URLs, and honest CTA 
   assert.ok(soloCtaMatch, 'docs/index.html missing id="cta-solo" primary CTA');
   assert.ok(agencyCtaMatch, 'docs/index.html missing id="cta-agency" primary CTA');
   assert.ok(
-    soloCtaMatch[0].includes('href="https://ngrey9.github.io/veristack-studio/#contact"'),
-    'docs/index.html #cta-solo must point honestly to VeriStack Studio #contact',
+    soloCtaMatch[0].includes(`href="${EXPECTED_SOLO_CHECKOUT_URL}"`),
+    `docs/index.html #cta-solo must point to live Polar.sh Solo checkout ${EXPECTED_SOLO_CHECKOUT_URL}`,
   );
   assert.ok(
-    agencyCtaMatch[0].includes('href="https://ngrey9.github.io/veristack-studio/#contact"'),
-    'docs/index.html #cta-agency must point honestly to VeriStack Studio #contact',
+    agencyCtaMatch[0].includes(`href="${EXPECTED_AGENCY_CHECKOUT_URL}"`),
+    `docs/index.html #cta-agency must point to live Polar.sh Agency checkout ${EXPECTED_AGENCY_CHECKOUT_URL}`,
+  );
+
+  const indexPolarLinks = [...indexHtml.matchAll(/https:\/\/buy\.polar\.sh\/[^\s"'<>)]+/g)].map((m) => m[0]);
+  assert.equal(indexPolarLinks.length, 2, `Expected exactly 2 Polar.sh checkout links on docs/index.html, found ${indexPolarLinks.length}`);
+  assert.deepEqual(
+    new Set(indexPolarLinks),
+    ALLOWED_POLAR_CHECKOUT_URLS,
+    'docs/index.html Polar.sh checkout links must match exact live Solo + Agency URLs',
   );
 });
 
@@ -335,7 +366,7 @@ test('Zero external CDNs, zero trackers, zero XSS sinks, zero inline on*=/style=
   }
 });
 
-test('Zero placeholders, zero fake testimonials, zero internal paths, zero fake Polar URLs, zero GH013 secrets', () => {
+test('Zero placeholders, zero fake testimonials, zero internal paths, only allowlisted Polar URLs, zero GH013 secrets', () => {
   const forbiddenPatterns = [
     // Internal workstation paths & project folder leaks
     new RegExp(['Make', 'Money', 'v2'].join(''), 'i'),
@@ -352,8 +383,6 @@ test('Zero placeholders, zero fake testimonials, zero internal paths, zero fake 
     new RegExp(['Lorem ', 'ipsum'].join(''), 'i'),
     new RegExp(['example', '\\.com'].join(''), 'i'),
     new RegExp(['REPLACE', '_ME'].join(''), 'i'),
-    // Fake Polar checkout URLs (none should exist until live checkout links are created)
-    new RegExp(['buy\\.po', 'lar\\.sh'].join(''), 'i'),
     // Fake testimonials
     new RegExp(['50\\+\\s*happy\\s*', 'clients'].join(''), 'i'),
     new RegExp(['trusted\\s+by\\s+for', 'tune\\s+500'].join(''), 'i'),
@@ -373,6 +402,13 @@ test('Zero placeholders, zero fake testimonials, zero internal paths, zero fake 
     const content = fs.readFileSync(full, 'utf8');
     for (const pattern of forbiddenPatterns) {
       assert.doesNotMatch(content, pattern, `${rel}: forbidden leak/placeholder/secret matched ${pattern}`);
+    }
+    const polarUrls = [...content.matchAll(/https?:\/\/buy\.polar\.sh\/[^\s"'<>)\]`]+/gi)].map((m) => m[0]);
+    for (const url of polarUrls) {
+      assert.ok(
+        ALLOWED_POLAR_CHECKOUT_URLS.has(url),
+        `${rel}: unauthorized Polar.sh checkout URL ${url}`,
+      );
     }
   }
 });
@@ -407,7 +443,15 @@ test('Release SHA-256 checksum, security benchmarks, licensing tiers, AI disclos
 
   assert.ok(readme.includes('AI-Assisted'), 'README.md: missing transparent AI-Assisted disclosure');
   assert.ok(readme.includes('$79') && readme.includes('$199'), 'README.md: missing $79 / $199 pricing tiers');
+  assert.ok(
+    readme.includes(EXPECTED_SOLO_CHECKOUT_URL) && readme.includes(EXPECTED_AGENCY_CHECKOUT_URL),
+    'README.md: missing live Polar.sh Solo & Agency checkout URLs',
+  );
   assert.ok(indexHtml.includes('$79') && indexHtml.includes('$199'), 'docs/index.html: missing $79 / $199 pricing tiers');
+  assert.ok(
+    indexHtml.includes('mcpkit-pro-v1.1.0.zip.sha256') && indexHtml.includes('License Key'),
+    'docs/index.html: missing instant License Key + .sha256 delivery notice',
+  );
   assert.ok(security.includes('nguyennhanqng123@gmail.com'), 'SECURITY.md: missing security contact email');
   assert.ok(license.includes('COMMERCIAL STARTER KIT EULA'), 'LICENSE: missing Commercial EULA notice');
   assert.ok(license.includes('VeriStack Studio'), 'LICENSE: missing VeriStack Studio ownership notice');

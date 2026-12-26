@@ -4,8 +4,10 @@
 
 - **Commercial Landing Page & Technical Due Diligence Site:** [https://ngrey9.github.io/mcpkit-pro/](https://ngrey9.github.io/mcpkit-pro/)
 - **Publisher / Studio:** **VeriStack Studio (`ngrey9-studio`)** — [https://ngrey9.github.io/veristack-studio/](https://ngrey9.github.io/veristack-studio/)
-- **Direct Contact & Licensing:** [nguyennhanqng123@gmail.com](mailto:nguyennhanqng123@gmail.com) · [Contact Form](https://ngrey9.github.io/veristack-studio/#contact)
-- **Licensing:** **$79 USD** Solo License · **$199 USD** Agency Unlimited License (one-time commercial license, perpetual deployment rights)
+- **Live Polar.sh USD Checkout (Instant License Key + `mcpkit-pro-v1.1.0.zip` & `.sha256`):**
+  - **Solo License (`$79 USD` one-time):** [https://buy.polar.sh/polar_cl_0mHchsCblpdbS93PtJCSiXGApQB9sij3iiEE23Hc6Et](https://buy.polar.sh/polar_cl_0mHchsCblpdbS93PtJCSiXGApQB9sij3iiEE23Hc6Et)
+  - **Agency Unlimited (`$199 USD` one-time):** [https://buy.polar.sh/polar_cl_xk6mV8sTK3shHiafTZmJAnRYEUAjFXegHNi6H2O7gVL](https://buy.polar.sh/polar_cl_xk6mV8sTK3shHiafTZmJAnRYEUAjFXegHNi6H2O7gVL)
+- **Direct Contact & Enterprise PO/Invoices:** [nguyennhanqng123@gmail.com](mailto:nguyennhanqng123@gmail.com) · [Contact Form](https://ngrey9.github.io/veristack-studio/#contact)
 
 > **Commercial Distribution Notice:** This public repository (`NGrey9/mcpkit-pro`) hosts the commercial landing page, architecture blueprint, adversarial security & latency benchmark matrix, release SHA-256 verification manifest, legal center (`docs/{privacy,terms,refund}.html`), and changelog so CTOs, security reviewers, and AI agencies can audit engineering quality before purchasing. The paid TypeScript source code (`src/`, `examples/`, `test/`, `scripts/`) is **not** published in this repository and is delivered exclusively via the deterministic customer archive **`mcpkit-pro-v1.1.0.zip`** upon purchase.
 
@@ -105,12 +107,12 @@ Independent adversarial and live HTTP performance verification executed via `npm
 
 ## Commercial Licensing
 
-| Tier | Price | Entitlement | How to Purchase |
+| Tier | Price | Entitlement | Instant Polar.sh Checkout |
 | :--- | :---: | :--- | :--- |
-| **Solo License** (`MCPKIT-`) | **$79 USD** one-time | 1 individual developer · unlimited personal projects + 1 commercial production product · full `v1.1.0` source ZIP + SHA-256 | [Request Solo Checkout](https://ngrey9.github.io/veristack-studio/#contact) · [Direct Email](mailto:nguyennhanqng123@gmail.com?subject=MCPKit%20Pro%20Solo%20License%20(%2479)%20Purchase%20Request) |
-| **Agency Unlimited** (`MCPKIT-AGENCY-`) | **$199 USD** one-time | Unlimited developers in one company/agency · unlimited commercial products & client VPC deployments · offline Ed25519 helper + priority email support | [Request Agency Unlimited](https://ngrey9.github.io/veristack-studio/#contact) · [Direct Email](mailto:nguyennhanqng123@gmail.com?subject=MCPKit%20Pro%20Agency%20Unlimited%20(%24199)%20Purchase%20Request) |
+| **Solo License** (`MCPKIT-`) | **$79 USD** one-time | 1 individual developer · unlimited personal projects + 1 commercial production product · instant License Key + `mcpkit-pro-v1.1.0.zip` (`125,267 B`) & `.sha256` (`88 B`) | [Buy Solo — $79 USD via Polar.sh](https://buy.polar.sh/polar_cl_0mHchsCblpdbS93PtJCSiXGApQB9sij3iiEE23Hc6Et) · [PO / Email](mailto:nguyennhanqng123@gmail.com?subject=MCPKit%20Pro%20Solo%20License%20(%2479)%20Invoice%20Request) |
+| **Agency Unlimited** (`MCPKIT-AGENCY-`) | **$199 USD** one-time | Unlimited developers in one company/agency · unlimited commercial products & client VPC deployments · instant Agency License Key + `mcpkit-pro-v1.1.0.zip` & `.sha256` + offline Ed25519 helper + priority email support | [Buy Agency Unlimited — $199 USD via Polar.sh](https://buy.polar.sh/polar_cl_xk6mV8sTK3shHiafTZmJAnRYEUAjFXegHNi6H2O7gVL) · [PO / Email](mailto:nguyennhanqng123@gmail.com?subject=MCPKit%20Pro%20Agency%20Unlimited%20(%24199)%20Invoice%20Request) |
 
-Self-serve Polar.sh Merchant of Record checkout links for VeriStack Studio (`ngrey9-studio`) are available upon request; use the contact link or direct email above for immediate payment link provisioning and instant `mcpkit-pro-v1.1.0.zip` release delivery. Covered by our **14-day technical refund guarantee** ([docs/refund.html](./docs/refund.html)).
+Both tiers process live USD payments via **Polar.sh** (Merchant of Record for VeriStack Studio `ngrey9-studio`) with automatic global VAT/GST tax invoices and instant delivery of your commercial **License Key** plus **`mcpkit-pro-v1.1.0.zip`** (`125,267 bytes`) and **`mcpkit-pro-v1.1.0.zip.sha256`** (`88 bytes`). Covered by our **14-day technical refund guarantee** ([docs/refund.html](./docs/refund.html)).
 
 ---
 

@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed — Public Commercial Documentation Site (`NGrey9/mcpkit-pro`)
 - Updated `docs/index.html`, `docs/refund.html`, `README.md`, `SECURITY.md`, `LICENSE`, and `tests/verify-site.test.mjs` with `v1.1.0` architecture modules, measured latency/throughput benchmarks, expanded adversarial defense matrix, and verified `v1.1.0` SHA-256 manifest.
+- Activated live self-serve **Polar.sh** USD checkout links on `#cta-solo` (`$79`) and `#cta-agency` (`$199`) with instant **License Key** + `mcpkit-pro-v1.1.0.zip` (`125,267 B`) & `.sha256` (`88 B`) delivery, and added Strict CSP (`connect-src 'none'`) across all four `docs/*.html` pages.
 
 ---
 
